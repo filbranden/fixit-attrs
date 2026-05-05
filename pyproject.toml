@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fixit-attrs"
+version = "0.1.0"
+description = "Fixit lint rule that upgrades the legacy attrs API (@attr.s / attr.ib) to the modern API (@define / field)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "fixit-attrs contributors" }]
+keywords = ["fixit", "attrs", "lint", "codemod", "libcst"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = [
+    "fixit >= 2.0.0",
+    "libcst >= 0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/filbranden/fixit-attrs"
+Issues = "https://github.com/filbranden/fixit-attrs/issues"
+Changelog = "https://github.com/filbranden/fixit-attrs/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fixit_attrs"]
+
+[tool.fixit]
+root = true
+enable = [
+    "fixit.rules",
+    "fixit_attrs.rules",  # dogfood UpgradeAttrsAPI on this repo's own source
+]
